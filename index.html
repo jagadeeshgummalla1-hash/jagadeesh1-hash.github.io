@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vignan University | Admissions 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fb;
+    color: #222;
+}
+
+header {
+    background: #071d49;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffcc33;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffcc33;
+}
+
+.hero {
+    min-height: 580px;
+    background:
+      linear-gradient(rgba(4, 20, 52, 0.75),
+      rgba(4, 20, 52, 0.65)),
+      url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ffcc33;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.badge {
+    display: inline-block;
+    background: #ffcc33;
+    color: #071d49;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #ffcc33;
+    color: #071d49;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 8px 5px 0 0;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: #071d49;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin: 0 auto 40px;
+    max-width: 750px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.about {
+    background: white;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-content img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-text h2 {
+    color: #071d49;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.courses {
+    background: #f5f7fb;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+.course-card h3 {
+    color: #071d49;
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    line-height: 1.6;
+    color: #555;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.admission {
+    background: #071d49;
+    color: white;
+}
+
+.admission .section-title {
+    color: white;
+}
+
+.admission-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.step {
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    background: #ffcc33;
+    color: #071d49;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.step h3 {
+    margin-bottom: 10px;
+}
+
+.step p {
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.placements {
+    background: white;
+}
+
+.placement-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.placement-content img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.placement-text h2 {
+    color: #071d49;
+    margin-bottom: 20px;
+}
+
+.placement-text p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.placement-text ul {
+    padding-left: 22px;
+    line-height: 2;
+}
+
+.campus {
+    background: #f5f7fb;
+}
+
+.campus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.campus-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.campus-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.campus-card h3 {
+    padding: 18px;
+    color: #071d49;
+}
+
+.campus-card p {
+    padding: 0 18px 20px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.contact {
+    background: #071d49;
+    color: white;
+    text-align: center;
+}
+
+.contact .section-title {
+    color: white;
+}
+
+.contact p {
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    background: rgba(255,255,255,0.08);
+    padding: 35px;
+    border-radius: 12px;
+}
+
+.contact a {
+    color: #ffcc33;
+    text-decoration: none;
+}
+
+.gallery {
+    background: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+footer {
+    background: #04132f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 8px;
+    color: #ccc;
+}
+
+@media(max-width: 768px) {
+    header {
+        text-align: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .about-content,
+    .placement-content {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">VIGNAN UNIVERSITY</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#admission">Admissions</a>
+        <a href="#placements">Placements</a>
+        <a href="#contact">Contact</a>
+        <a href="#gallery">Gallery</a>
+    </nav>
+</header>
+
+<!-- HERO / HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="badge">🎓 ADMISSIONS OPEN – 2027</div>
+
+        <h1>Your Future Starts at <span>Vignan</span></h1>
+
+        <p>
+            Discover a world of knowledge, innovation, opportunities
+            and campus experiences. Take the next step towards your
+            dream career at Vignan University.
+        </p>
+
+        <a class="btn"
+           href="https://admissions.vignan.ac.in/"
+           target="_blank">
+           Apply Now
+        </a>
+
+        <a class="btn btn-secondary" href="#courses">
+           Explore Courses
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="section-title">About Vignan University</h2>
+
+    <p class="section-subtitle">
+        Learn, explore, innovate and build your future in a
+        vibrant educational environment.
+    </p>
+
+    <div class="about-content">
+        <img
+        src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80"
+        alt="University campus">
+
+        <div class="about-text">
+            <h2>Education for a Brighter Future</h2>
+
+            <p>
+                Vignan University, also known as VFSTR, is a
+                higher-education institution located in Vadlamudi,
+                near Guntur, Andhra Pradesh, India.
+            </p>
+
+            <p>
+                The university offers educational opportunities
+                across engineering, science, management and
+                other academic fields.
+            </p>
+
+            <p>
+                Students can participate in academic activities,
+                projects, cultural events, sports and campus life.
+            </p>
+
+            <a class="btn"
+               href="https://vignan.ac.in/"
+               target="_blank">
+               Official Website
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+    <h2 class="section-title">Courses & Programs</h2>
+
+    <p class="section-subtitle">
+        Explore academic fields and choose a program that
+        matches your interests and career goals.
+    </p>
+
+    <div class="course-grid">
+
+        <div class="course-card">
+            <div class="icon">💻</div>
+            <h3>Engineering & Technology</h3>
+            <p>
+                Explore computing, technology, engineering
+                innovation and technical skills.
+            </p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🔬</div>
+            <h3>Science</h3>
+            <p>
+                Learn scientific principles, research methods
+                and practical laboratory skills.
+            </p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">📊</div>
+            <h3>Management</h3>
+            <p>
+                Develop business knowledge, leadership
+                abilities and management skills.
+            </p>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">📚</div>
+            <h3>Other Programs</h3>
+            <p>
+                Explore other academic programs available
+                through the university.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="admission" id="admission">
+    <h2 class="section-title">Admissions 2027</h2>
+
+    <p class="section-subtitle" style="color:#ddd;">
+        Start your journey towards higher education.
+        Check the official admission portal for eligibility,
+        deadlines and entrance exam information.
+    </p>
+
+    <div class="admission-steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Explore</h3>
+            <p>
+                Select your preferred course and review
+                admission requirements.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Apply Online</h3>
+            <p>
+                Visit the official admissions portal and
+                complete your application.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Entrance Process</h3>
+            <p>
+                Check entrance exam details, eligibility
+                and selection requirements.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <h3>Join Vignan</h3>
+            <p>
+                Complete the admission process and prepare
+                to begin your university journey.
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:35px;">
+        <a class="btn"
+           href="https://admissions.vignan.ac.in/"
+           target="_blank">
+           Apply for 2027
+        </a>
+    </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section class="placements" id="placements">
+    <h2 class="section-title">Placements & Career Opportunities</h2>
+
+    <p class="section-subtitle">
+        Build professional skills, gain industry exposure
+        and prepare for career opportunities.
+    </p>
+
+    <div class="placement-content">
+
+        <img
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=80"
+        alt="Students attending a professional career event">
+
+        <div class="placement-text">
+            <h2>Prepare for Your Career</h2>
+
+            <p>
+                Students can develop career readiness through
+                technical learning, projects, internships,
+                workshops and placement preparation.
+            </p>
+
+            <ul>
+                <li>Career guidance and placement support</li>
+                <li>Interview preparation</li>
+                <li>Technical and communication skills</li>
+                <li>Industry interactions</li>
+                <li>Career development activities</li>
+                <li>Recruitment opportunities</li>
+            </ul>
+
+            <a class="btn"
+               href="https://vignan.ac.in/"
+               target="_blank">
+               Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CAMPUS ATMOSPHERE -->
+<section class="campus" id="campus">
+    <h2 class="section-title">Campus Atmosphere</h2>
+
+    <p class="section-subtitle">
+        Experience learning, friendships, activities
+        and a vibrant student community.
+    </p>
+
+    <div class="campus-grid">
+
+        <div class="campus-card">
+            <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
+            alt="University student campus">
+            <h3>Student Life</h3>
+            <p>
+                Discover a student environment filled with
+                learning, activities and new experiences.
+            </p>
+        </div>
+
+        <div class="campus-card">
+            <img
+            src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80"
+            alt="Students enjoying campus activities">
+            <h3>Student Activities</h3>
+            <p>
+                Participate in cultural events, student
+                activities and campus experiences.
+            </p>
+        </div>
+
+        <div class="campus-card">
+            <img
+            src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80"
+            alt="Students studying together">
+            <h3>Learning Environment</h3>
+            <p>
+                Collaborate with classmates and explore
+                ideas in a learning environment.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT / ENQUIRY -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Admissions Enquiry</h2>
+
+    <div class="contact-box">
+        <p>
+            Interested in joining Vignan University for the 2027 batch?
+            Contact us for admission enquiries.
+        </p>
+
+        <p><strong>📧 Email:</strong></p>
+
+        <!-- CHANGE THIS EMAIL TO YOUR EMAIL -->
+        <p>
+            <a href="mailto:your-email@example.com">
+                your-email@example.com
+            </a>
+        </p>
+
+        <p>
+            <strong>🌐 Official University Website</strong>
+        </p>
+
+        <p>
+            <a href="https://vignan.ac.in/" target="_blank">
+                www.vignan.ac.in
+            </a>
+        </p>
+
+        <a class="btn"
+           href="mailto:your-email@example.com?subject=Vignan%20University%202027%20Admission%20Enquiry">
+           Send Enquiry
+        </a>
+
+        <a class="btn"
+           href="https://admissions.vignan.ac.in/"
+           target="_blank">
+           Official Admission Portal
+        </a>
+    </div>
+</section>
+
+<!-- PHOTO GALLERY AT THE LAST PAGE / LAST SECTION -->
+<section class="gallery" id="gallery">
+    <h2 class="section-title">Vignan Campus Photo Gallery</h2>
+
+    <p class="section-subtitle">
+        Explore university atmosphere, campus life,
+        student activities and placement events.
+    </p>
+
+    <div class="gallery-grid">
+
+        <img
+        src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80"
+        alt="University building">
+
+        <img
+        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80"
+        alt="Campus atmosphere">
+
+        <img
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80"
+        alt="Career event and placement atmosphere">
+
+        <img
+        src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80"
+        alt="Students and campus activities">
+
+        <img
+        src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=80"
+        alt="University student learning">
+
+        <img
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+        alt="Students together">
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>VIGNAN UNIVERSITY | ADMISSIONS 2027</h3>
+
+    <p>Learn • Innovate • Achieve</p>
+
+    <p>
+        Official Website:
+        <a href="https://vignan.ac.in/"
+           style="color:#ffcc33;"
+           target="_blank">
+           vignan.ac.in
+        </a>
+    </p>
+
+    <p>© 2027 Vignan Admissions Website</p>
+</footer>
+
+</body>
+</html>
